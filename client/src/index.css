@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #eff6f3;
+  --sidebar-bg: #ffffff;
+  --card-bg: #ffffff;
+  
+  /* Pastel Column Colors */
+  --col-todo-bg: #fdf2f8;
+  --col-todo-accent: #f472b6;
+  
+  --col-progress-bg: #fff7ed;
+  --col-progress-accent: #fb923c;
+  
+  --col-review-bg: #ecfeff;
+  --col-review-accent: #22d3ee;
+  
+  --col-done-bg: #f5f3ff;
+  --col-done-accent: #a78bfa;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-main);
+  color: #1e293b;
+}
+
+@layer components {
+  .nova-sidebar-icon {
+    @apply flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-200 text-slate-400 hover:text-slate-900 hover:bg-slate-50;
+  }
+  
+  .nova-sidebar-icon.active {
+    @apply bg-amber-400 text-slate-900 shadow-lg shadow-amber-400/20;
+  }
+
+  .nova-tab {
+    @apply flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-500 hover:bg-slate-100;
+  }
+
+  .nova-tab.active {
+    @apply bg-amber-400 text-slate-900 shadow-lg shadow-amber-400/10;
+  }
+
+  .nova-column-header {
+    @apply flex items-center justify-between mb-4 px-1;
+  }
+
+  .nova-card {
+    @apply bg-white p-5 rounded-[1.25rem] shadow-sm border border-slate-100 transition-all hover:shadow-md hover:scale-[1.01] active:scale-[0.99];
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
